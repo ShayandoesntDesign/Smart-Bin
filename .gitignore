@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Runtime artifacts
+*.log
+data/*.db
+data/*.sqlite
+logs/
+
+# Large/local ML artifacts
+models/*.pt
+models/*.pth
+models/*.onnx
+datasets/
+
+# IDE and OS files
+.vscode/
+.idea/
+*.code-workspace
+Thumbs.db
+Desktop.ini

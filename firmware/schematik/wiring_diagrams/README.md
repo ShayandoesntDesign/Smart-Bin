@@ -1,0 +1,1 @@
+No native Schematik wiring diagram exported. See `docs/hardware/ELECTRICAL_DESIGN.md` for draft signal allocation only.\n

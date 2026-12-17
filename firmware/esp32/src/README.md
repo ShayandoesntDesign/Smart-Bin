@@ -1,0 +1,2 @@
+# Firmware limitations
+Initial state-machine scaffold only. Includes serial parser, four logical destinations, four position inputs, full-bin inputs, E-stop status, movement timeout and bounded step pulses. Not production-ready: no homing, calibrated positions, acceleration profile, hardware-timer pulse generation, encoder, durable transaction ledger, verified watchdog, or validated safety circuit. Do not connect an uncharacterised actuator.

@@ -1,0 +1,6 @@
+{
+  "mode": "simulation",
+  "confidence_threshold": 0.75,
+  "categories": {"plastic": 1, "paper": 2, "metal": 3, "organic": 4},
+  "bins_full": []
+}

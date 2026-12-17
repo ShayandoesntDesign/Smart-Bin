@@ -1,0 +1,2 @@
+# BOM status
+No approved BOM. Required functional blocks to select after measurement: exact ESP32 board; actuator and coupling; compatible driver; four position sensors; optional full-bin and waste-present sensors; NC E-stop plus correctly rated safety relay/contactor or verified STO; logic/actuator supplies; fuses; connectors; wiring; enclosure; indicators. Record exact manufacturer/model, datasheet revision, voltage/current, logic levels, environmental rating and mounting for every selected part.

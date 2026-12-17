@@ -1,0 +1,2 @@
+# Schematik status — blocked
+No authenticated Schematik browser session or computer-control capability was available. No project was created; no board/components selected; no native schematic, generated BOM, firmware generation, simulator run, compilation or export was performed. Store actual platform exports here when the Schematik session is accessible. The draft GPIO table is not a Schematik schematic.

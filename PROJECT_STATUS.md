@@ -1,0 +1,11 @@
+# Project status — 2026-12-17
+- **Generated:** folder structure, ESP32 source, serial protocol, Python host client, host simulation tests, mechanism/electrical/safety documentation.
+- **Not verified:** ESP32 compilation, platform import, real serial operation.
+- **Blocked:** Schematik-native project creation; no browser session/control access in this chat.
+- **Not performed:** Schematik simulation, physical wiring, flashing, actuator motion, sensor calibration, E-stop bench validation.
+- **Unknown:** exact ESP32 board, motor/driver, PSU, sensor models, mechanism dimensions, payload, torque, cycle time and position geometry.
+- **Provisional concept:** single-axis indexed rotary diverter/chute. Not a final mechanical selection.
+- **Authoritative root:** `E:\Smart Bin`; prior `E:\KailaBD` references are obsolete.
+- **Implemented this cycle:** initial `kailabd` V1 foundation with configuration, domain models, decision engine, development classifier interface, simulated controller, SQLite operation records and service workflow.
+- **Test blocker:** `pytest` is not installed in the available system Python; no test results are claimed until dependencies are installed.
+- **Still missing:** API, dashboard, camera adapter, production AI model, migrations, and verified physical hardware integration.
