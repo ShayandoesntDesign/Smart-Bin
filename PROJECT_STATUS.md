@@ -12,3 +12,4 @@
 - **Version control:** Git baseline `123270c`; active branch `feature/v1-hardware-ai`.
 - **Latest test result:** `15 passed in 0.13s` using Python 3.13 and pytest 9.2.0.
 - **Audit:** see `docs/AUDIT_PHASE_1B.md`.
+- **Latest implementation:** simulation camera adapter and FastAPI local API factory added; full suite now reports 17 passing tests.

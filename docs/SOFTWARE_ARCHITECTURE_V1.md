@@ -10,6 +10,12 @@ The flow is coordinated by `kailabd.service.KailaService`. Business rules are in
 `kailabd.decision.DecisionEngine`; hardware is represented behind the controller
 protocol in `kailabd.hardware`; persistence is isolated in `kailabd.database`.
 
+The camera boundary is now defined by `kailabd.camera.SimulatedCamera`, which
+explicitly reports unavailable or invalid capture states. `kailabd.api.create_app`
+provides a local FastAPI surface for health, status, operation history, simulation
+classification/sorting and safe stop. The API delegates sorting to `KailaService`;
+it does not expose direct actuator commands.
+
 ## Safety boundary
 
 The current controller is simulation-only. No unverified GPIO, motor, driver or
