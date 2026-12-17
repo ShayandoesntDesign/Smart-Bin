@@ -9,3 +9,6 @@
 - **Implemented this cycle:** initial `kailabd` V1 foundation with configuration, domain models, decision engine, development classifier interface, simulated controller, SQLite operation records and service workflow.
 - **Test blocker:** `pytest` is not installed in the available system Python; no test results are claimed until dependencies are installed.
 - **Still missing:** API, dashboard, camera adapter, production AI model, migrations, and verified physical hardware integration.
+- **Version control:** Git baseline `123270c`; active branch `feature/v1-hardware-ai`.
+- **Latest test result:** `15 passed in 0.13s` using Python 3.13 and pytest 9.2.0.
+- **Audit:** see `docs/AUDIT_PHASE_1B.md`.
