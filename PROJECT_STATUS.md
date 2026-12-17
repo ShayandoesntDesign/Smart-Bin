@@ -15,3 +15,5 @@
 - **Latest implementation:** simulation camera adapter and FastAPI local API factory added; full suite now reports 17 passing tests.
 - **Continuation status:** schema migration/event records, simulated ESP32 protocol, protocol-backed controller adapter, application lifecycle, API faults endpoint and simulation dashboard are implemented. Full suite: 22 passing tests.
 - **Known limitation:** the dashboard is intentionally minimal and simulation-only; `dashboard.html` is also retained as a standalone reference, while the API serves an inline equivalent at `/`.
+- **Simulation closure:** all 14 requested end-to-end scenarios now have isolated passing tests; the full suite is 39 passing tests.
+- **API hardening:** status now exposes the dashboard contract, pagination is validated, camera failures have structured 422 responses, and API tests run through FastAPI's test client.

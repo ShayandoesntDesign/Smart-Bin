@@ -4,7 +4,7 @@ from .service import KailaService
 
 def create_app(service: KailaService, camera):
     try:
-        from fastapi import FastAPI, HTTPException
+        from fastapi import FastAPI, HTTPException, Query
         from fastapi.responses import HTMLResponse
     except ImportError as exc:
         raise RuntimeError("Install requirements-app.txt to run the local API") from exc
@@ -17,14 +17,22 @@ def create_app(service: KailaService, camera):
 
     @app.get("/api/v1/status")
     def status():
-        return {"controller": service.controller.status(), "mode": service.controller.status().get("mode", "unknown")}
+        controller = service.controller.status()
+        return {"mode": "simulation", "connection": controller.get("connected", False),
+                "camera": {"connected": getattr(camera, "connected", False)},
+                "ai": {"available": True, "model": "development-placeholder"},
+                "esp32": controller, "controller_state": "ready" if controller.get("ready") else "stopped",
+                "classification": None, "confidence": None, "destination": None,
+                "bin_availability": {str(i): i not in getattr(service.controller, "full_bins", set()) for i in range(1, 5)},
+                "recent_operations": service.database.recent(5), "faults": service.database.faults(5),
+                "statistics": {"operations": len(service.database.recent(100))}}
 
     @app.get("/api/v1/operations")
-    def operations(limit: int = 20):
+    def operations(limit: int = Query(20, ge=1, le=100)):
         return {"items": service.database.recent(max(1, min(limit, 100)))}
 
     @app.get("/api/v1/faults")
-    def faults(limit: int = 20):
+    def faults(limit: int = Query(20, ge=1, le=100)):
         return {"items": service.database.faults(max(1, min(limit, 100)))}
 
     @app.get("/", response_class=HTMLResponse)
@@ -39,6 +47,8 @@ def create_app(service: KailaService, camera):
             return operation.__dict__
         except (ConnectionError, ValueError) as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail={"code": "service_unavailable", "message": str(exc)}) from exc
 
     @app.post("/api/v1/safe-stop")
     def safe_stop():

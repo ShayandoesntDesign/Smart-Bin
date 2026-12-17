@@ -42,3 +42,15 @@ is served at `/` and is explicitly labeled `SIMULATION MODE`.
 The protocol adapter models `STATUS`, `READY`, `STOP`, `RESET`, `SORT`, `ACK`,
 `EVENT`, `DONE` and `FAULT`. It is not a serial implementation and does not control
 GPIO, motors or physical power.
+
+## Acceptance status
+
+Met in simulation: application startup/shutdown, SQLite initialization and records,
+development classifier interface, confidence and destination decision logic, simulated
+ESP32 protocol, host/controller abstraction, fault and timeout handling, API health /
+status / history / faults / safe-stop behavior, simulation dashboard, and isolated
+tests for all 14 required end-to-end scenarios.
+
+Not started or not verified: real camera capture, trained AI model and accuracy,
+real ESP32 serial operation, physical component compatibility, wiring, actuator
+motion, emergency-stop bench testing, and production hardware readiness.

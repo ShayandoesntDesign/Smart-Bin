@@ -7,11 +7,17 @@ class SimulatedEsp32:
     connected: bool = True
     fault: str | None = None
     stopped: bool = False
+    timeout: bool = False
+    malformed: bool = False
     seen: set[str] = field(default_factory=set)
 
     def command(self, line: str) -> list[str]:
         if not self.connected:
             raise ConnectionError("controller_disconnected")
+        if self.timeout:
+            raise TimeoutError("controller_timeout")
+        if self.malformed:
+            return ["NOT A VALID FRAME"]
         parts = line.strip().split(",")
         command = parts[0] if parts else ""
         if command == "STATUS":
@@ -22,8 +28,9 @@ class SimulatedEsp32:
             self.stopped = True
             return ["STOPPED"]
         if command == "RESET":
+            if self.fault:
+                return ["FAULT,RESET,FAULT_STILL_ACTIVE"]
             self.stopped = False
-            self.fault = None
             return ["READY"]
         if command != "SORT" or len(parts) != 3:
             return ["FAULT,MALFORMED_COMMAND"]
@@ -38,6 +45,9 @@ class SimulatedEsp32:
         if destination not in {"1", "2", "3", "4"}:
             return [f"FAULT,{request_id},INVALID_DESTINATION"]
         return [f"ACK,{request_id}", f"EVENT,{request_id},SORTING", f"DONE,{request_id},{destination}"]
+
+    def clear_fault(self) -> None:
+        self.fault = None
 
 
 def parse_response(line: str) -> dict:

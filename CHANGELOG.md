@@ -8,5 +8,8 @@ Added an explicit simulation camera adapter, optional FastAPI application factor
 ## 2026-12-17 — Remaining simulation integration
 Added SQLite schema versioning and event/fault records, a simulated ESP32 protocol adapter with duplicate/fault/stop/reset behavior, a protocol-backed controller abstraction, coordinated application startup/shutdown, and a minimal simulation-labeled dashboard. The complete suite now passes 22 tests.
 
+## 2026-12-17 — Simulation gap closure
+Added isolated tests for all 14 end-to-end simulation scenarios, explicit timeout/malformed/disconnect/fault injection handling, reset safety invariants, API contract validation, and the full dashboard status payload. Final simulation suite reached 39 passing tests.
+
 ## 2026-12-17 — V1 software foundation
 Added the first integrated application foundation under `kailabd/`: configurable classification and decision logic, safe simulation controller, SQLite operation persistence and an end-to-end service workflow. Corrected project-root documentation to `E:\Smart Bin` and normalized test dependency line endings. Physical hardware and trained AI remain unverified.

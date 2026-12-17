@@ -22,4 +22,6 @@ class KailaService:
             status, reason = decision.status.value, decision.reason
         op = Operation(request_id, classification.category, classification.confidence, decision.destination, status, reason)
         self.database.record(op)
+        if status in {"fault", "uncertain"}:
+            self.database.fault(reason, reason, request_id)
         return op

@@ -7,7 +7,9 @@ class Database:
     def __init__(self, path: str | Path = "data/kailabd.db"):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.connection = sqlite3.connect(self.path)
+        # FastAPI executes sync handlers in worker threads; SQLite access is
+        # serialized by this small local service and must be thread-permitted.
+        self.connection = sqlite3.connect(self.path, check_same_thread=False)
         self.migrate()
         self.connection.commit()
 

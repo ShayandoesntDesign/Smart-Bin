@@ -42,10 +42,19 @@ class ProtocolController:
             return {"connected": True, "mode": "simulation", "ready": "READY=True" in response.get("value", "")}
         except ConnectionError:
             return {"connected": False, "mode": "simulation", "ready": False}
+        except TimeoutError:
+            return {"connected": True, "mode": "simulation", "ready": False, "degraded": "timeout"}
+        except ValueError:
+            return {"connected": True, "mode": "simulation", "ready": False, "degraded": "malformed_response"}
 
     def sort(self, destination: int, request_id: str) -> dict:
-        responses = self.esp.command(f"SORT,{destination},{request_id}")
-        parsed = [parse_response(line) for line in responses]
+        try:
+            responses = self.esp.command(f"SORT,{destination},{request_id}")
+            parsed = [parse_response(line) for line in responses]
+        except TimeoutError:
+            return {"request_id": request_id, "status": "uncertain", "reason": "controller_timeout"}
+        except (ConnectionError, ValueError):
+            return {"request_id": request_id, "status": "uncertain", "reason": "malformed_controller_response"}
         terminal = next((item for item in parsed if item["kind"] in {"DONE", "FAULT"}), None)
         if terminal is None:
             return {"request_id": request_id, "status": "uncertain", "reason": "no_terminal_response"}
@@ -54,4 +63,14 @@ class ProtocolController:
         return {"request_id": request_id, "status": "fault" if terminal["reason"] not in {"DUPLICATE", "STOPPED"} else "rejected", "reason": terminal["reason"]}
 
     def stop(self) -> dict:
-        return {"status": parse_response(self.esp.command("STOP")[0])["kind"].lower()}
+        try:
+            return {"status": parse_response(self.esp.command("STOP")[0])["kind"].lower()}
+        except (ConnectionError, TimeoutError, ValueError):
+            return {"status": "uncertain"}
+
+    def reset(self) -> dict:
+        try:
+            result = parse_response(self.esp.command("RESET")[0])
+            return {"status": result["kind"].lower(), "reason": result.get("reason")}
+        except (ConnectionError, TimeoutError, ValueError):
+            return {"status": "rejected", "reason": "reset_failed"}
