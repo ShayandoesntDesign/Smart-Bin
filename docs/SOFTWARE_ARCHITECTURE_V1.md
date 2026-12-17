@@ -31,3 +31,14 @@ circuit have been reviewed.
 - Versioned database migrations and event/error tables.
 - Functional local dashboard consuming the API.
 - Host serial adapter aligned with the documented ESP32 protocol.
+
+## Current simulation integration
+
+`kailabd.app.Application` is the coordinated simulation entry point. It initializes
+configuration, SQLite migrations, the simulated ESP32, protocol-backed controller,
+camera, service and FastAPI app, and records startup/shutdown events. The dashboard
+is served at `/` and is explicitly labeled `SIMULATION MODE`.
+
+The protocol adapter models `STATUS`, `READY`, `STOP`, `RESET`, `SORT`, `ACK`,
+`EVENT`, `DONE` and `FAULT`. It is not a serial implementation and does not control
+GPIO, motors or physical power.

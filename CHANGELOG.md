@@ -5,5 +5,8 @@ Generated modular ESP32 firmware scaffold, four-destination command protocol, ho
 ## 2026-12-17 — Camera and API simulation layer
 Added an explicit simulation camera adapter, optional FastAPI application factory, health/status/history/safe-stop endpoints, and API/camera tests. No physical actuator endpoint was added.
 
+## 2026-12-17 — Remaining simulation integration
+Added SQLite schema versioning and event/fault records, a simulated ESP32 protocol adapter with duplicate/fault/stop/reset behavior, a protocol-backed controller abstraction, coordinated application startup/shutdown, and a minimal simulation-labeled dashboard. The complete suite now passes 22 tests.
+
 ## 2026-12-17 — V1 software foundation
 Added the first integrated application foundation under `kailabd/`: configurable classification and decision logic, safe simulation controller, SQLite operation persistence and an end-to-end service workflow. Corrected project-root documentation to `E:\Smart Bin` and normalized test dependency line endings. Physical hardware and trained AI remain unverified.
