@@ -25,3 +25,13 @@ def test_full_bin_rejects(tmp_path):
     config = AppConfig(bins_full={1})
     service = KailaService(DecisionEngine(config), SimulatedController(), Database(tmp_path / "db.sqlite"))
     assert service.classify_and_sort(b"image", Classification("plastic", .9)).reason == "compartment_full"
+
+
+def test_database_migration_is_idempotent_and_records_events(tmp_path):
+    db = Database(tmp_path / "db.sqlite")
+    assert db.version() == 1
+    db.migrate()
+    assert db.version() == 1
+    db.event("startup", "simulation started")
+    db.fault("TEST", "simulated fault", "req-1")
+    assert db.faults(1)[0]["code"] == "TEST"
