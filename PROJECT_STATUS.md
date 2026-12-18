@@ -1,4 +1,5 @@
 # Project status — 2026-12-17
+- **Public frontend completion phase:** expanded the frontend into hash-routed public pages, responsive navigation, accessible contact validation, explicit unavailable states and a centralized environment-based API client. Local API integration and Vercel production connectivity remain unverified; the Vercel/FastAPI compatibility finding is **RECONFIRMED — OPEN BLOCKER**.
 - **Generated:** folder structure, ESP32 source, serial protocol, Python host client, host simulation tests, mechanism/electrical/safety documentation.
 - **Not verified:** ESP32 compilation, platform import, real serial operation.
 - **Blocked:** Schematik-native project creation; no browser session/control access in this chat.

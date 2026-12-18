@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-18 — Public frontend completion phase
+Added public hash routes, responsive navigation, contact validation with honest unavailable delivery state, centralized `VITE_API_BASE_URL` API error handling, route/form tests and Vitest isolation from Playwright specs. No backend or deployment architecture was changed.
+
 ## 2026-12-17 — Initial package
 Generated modular ESP32 firmware scaffold, four-destination command protocol, host-side Python client, simulated controller tests, mechanism trade study, electrical interface notes and safety requirements. Schematik and physical validation remain unperformed.
 

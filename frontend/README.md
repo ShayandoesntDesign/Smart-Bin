@@ -16,6 +16,13 @@ npm test
 npx playwright test
 ```
 
+The public site uses hash routes for static hosting compatibility. Set
+`VITE_API_BASE_URL` only when a verified local or approved backend is available;
+the app does not invent a production URL. Contact validation is local-only until
+an approved delivery service is configured. The Vercel/FastAPI persistence and
+process-state compatibility question remains an open blocker; frontend build
+success does not establish production backend readiness.
+
 Playwright browser installation is environment-dependent. If the local browser
 download cannot complete, the Vitest component suite and production build remain
 independently runnable.
