@@ -8,6 +8,12 @@ Created `feature/platform-v1-foundation` from the verified simulation MVP baseli
 ## 2026-12-18 — Batch 1 closeout
 Added atomic four-compartment bin creation, protected location/bin/operation/user API endpoints, operations-role coverage, environment-based JWT secret configuration, and platform API documentation.
 
+## 2026-12-18 — Frontend foundation
+Added the React/Vite/TypeScript frontend monorepo root, reusable KailaBD design tokens/components, accessible four-compartment and simulated-status treatments, and a static public website shell with explicit placeholder copy.
+
+## 2026-12-18 — Frontend validation
+Added Vitest component coverage and a Playwright responsive/browser smoke-test scaffold. The production build and Vitest suite pass; Playwright browser installation was blocked by local disk space.
+
 ## 2026-12-17 — Camera and API simulation layer
 Added an explicit simulation camera adapter, optional FastAPI application factory, health/status/history/safe-stop endpoints, and API/camera tests. No physical actuator endpoint was added.
 

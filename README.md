@@ -24,3 +24,9 @@ Physical hardware mode remains disabled until the actual bill of materials and s
 circuit are verified.
 
 The emergency stop must interrupt actuator energy through a correctly rated hardwired NC safety chain, independent of ESP32 firmware. A software STOP is not an E-stop.
+
+## Frontend
+
+The React + Vite + TypeScript frontend lives under `frontend/`. Shared components and
+tokens are in `frontend/src/design-system/`; see `frontend/README.md` and
+`docs/DESIGN_SYSTEM.md`.
