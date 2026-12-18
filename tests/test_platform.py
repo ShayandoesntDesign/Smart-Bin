@@ -65,3 +65,14 @@ def test_only_admin_can_create_users_and_dev_secret_warns(monkeypatch, tmp_path)
     auth.create_user("Ops", "ops", "fake-password", "operations", "loc-a")
     client = TestClient(create_platform_app(db, auth)); token = auth.issue_token("ops", "fake-password")
     assert client.post("/api/v1/platform/users", json={"name":"x","username":"x","password":"fake","role":"operations"}, headers={"Authorization":f"Bearer {token}"}).status_code == 403
+
+
+def test_crud_update_permissions(tmp_path):
+    db = PlatformDatabase(tmp_path / "platform.db"); setup(db); auth = AuthService(db, "test-only-secret")
+    auth.create_user("Admin", "admin", "fake-password", "admin")
+    token = auth.issue_token("admin", "fake-password"); client = TestClient(create_platform_app(db, auth)); headers={"Authorization":f"Bearer {token}"}
+    assert client.put("/api/v1/platform/locations/loc-a", json={"name":"A2"}, headers=headers).status_code == 200
+    bin_id = db.create_bin("loc-a", "crud-device")
+    assert client.put(f"/api/v1/platform/locations/loc-a/bins/{bin_id}", json={"status":"maintenance"}, headers=headers).status_code == 200
+    compartment = db.db.execute("SELECT id FROM compartments WHERE bin_id=? LIMIT 1", (bin_id,)).fetchone()[0]
+    assert client.patch(f"/api/v1/platform/locations/loc-a/bins/{bin_id}/compartments/{compartment}", json={"category_mapping":{"plastic":1}}, headers=headers).status_code == 200

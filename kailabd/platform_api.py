@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Header, HTTPException
+import json
 from .platform import AuthService, PlatformDatabase
 
 
@@ -27,6 +28,13 @@ def create_platform_app(database: PlatformDatabase, auth: AuthService) -> FastAP
         if not payload.get("name"): raise HTTPException(422, "name_required")
         return {"id": database.create_location(payload["name"], payload.get("address", ""), payload.get("contact", ""))}
 
+    @app.put("/api/v1/platform/locations/{location_id}")
+    def update_location(location_id: str, payload: dict, authorization: str | None = Header(None)):
+        user = claims(authorization); require(user, "admin")
+        if not payload.get("name"): raise HTTPException(422, "name_required")
+        database.db.execute("UPDATE locations SET name=?,address=?,contact=?,status=?,updated_at=datetime('now') WHERE id=?", (payload["name"], payload.get("address", ""), payload.get("contact", ""), payload.get("status", "active"), location_id)); database.db.commit()
+        return {"id": location_id, "updated": True}
+
     @app.post("/api/v1/platform/locations/{location_id}/bins")
     def create_bin(location_id: str, payload: dict, authorization: str | None = Header(None)):
         user = claims(authorization); require(user, "admin", "operations")
@@ -34,6 +42,24 @@ def create_platform_app(database: PlatformDatabase, auth: AuthService) -> FastAP
         except PermissionError as exc: raise HTTPException(403, str(exc)) from exc
         try: return {"id": database.create_bin(location_id, payload["device_identifier"], payload.get("hardware_profile"), payload.get("firmware_version"))}
         except KeyError as exc: raise HTTPException(422, "device_identifier_required") from exc
+
+    @app.put("/api/v1/platform/locations/{location_id}/bins/{bin_id}")
+    def update_bin(location_id: str, bin_id: str, payload: dict, authorization: str | None = Header(None)):
+        user = claims(authorization); require(user, "admin", "operations")
+        try: auth.authorize_location(user, location_id)
+        except PermissionError as exc: raise HTTPException(403, str(exc)) from exc
+        database.db.execute("UPDATE bins SET hardware_profile=?,firmware_version=?,status=?,configuration=? WHERE id=? AND location_id=?", (payload.get("hardware_profile"), payload.get("firmware_version"), payload.get("status", "registered"), json.dumps(payload.get("configuration", {})), bin_id, location_id)); database.db.commit()
+        return {"id": bin_id, "updated": True}
+
+    @app.patch("/api/v1/platform/locations/{location_id}/bins/{bin_id}/compartments/{compartment_id}")
+    def update_compartment(location_id: str, bin_id: str, compartment_id: str, payload: dict, authorization: str | None = Header(None)):
+        user = claims(authorization); require(user, "admin", "operations")
+        try: auth.authorize_location(user, location_id)
+        except PermissionError as exc: raise HTTPException(403, str(exc)) from exc
+        mapping = payload.get("category_mapping")
+        if not isinstance(mapping, dict): raise HTTPException(422, "category_mapping_required")
+        database.db.execute("UPDATE compartments SET category_mapping=?,capacity=?,fill_level=?,status=? WHERE id=? AND bin_id=?", (json.dumps(mapping), payload.get("capacity"), payload.get("fill_level"), payload.get("status", "active"), compartment_id, bin_id)); database.db.commit()
+        return {"id": compartment_id, "updated": True}
 
     @app.post("/api/v1/platform/locations/{location_id}/operations")
     def create_operation(location_id: str, payload: dict, authorization: str | None = Header(None)):
