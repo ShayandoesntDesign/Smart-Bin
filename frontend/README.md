@@ -26,3 +26,7 @@ success does not establish production backend readiness.
 Playwright browser installation is environment-dependent. If the local browser
 download cannot complete, the Vitest component suite and production build remain
 independently runnable.
+
+For this Windows development environment, see
+`docs/operations/LOCAL_DEVELOPMENT.md` for the `E:`-based npm and Playwright
+cache configuration.

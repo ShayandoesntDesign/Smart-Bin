@@ -1,5 +1,6 @@
 # Project status — 2026-12-17
 - **Public frontend completion phase:** expanded the frontend into hash-routed public pages, responsive navigation, accessible contact validation, explicit unavailable states and a centralized environment-based API client. Local API integration and Vercel production connectivity remain unverified; the Vercel/FastAPI compatibility finding is **RECONFIRMED — OPEN BLOCKER**.
+- **Phase B closeout verification:** npm and Playwright caches are configured under `E:\Smart Bin\.cache`; Playwright now passes 1 browser smoke test after correcting the Vite port mismatch (`4173` to `5173`). Vitest reports 9 passing tests. Local FastAPI health/status returned 200, validation returned 422, and the protected platform endpoint returned 401; production backend behavior remains unverified.
 - **Generated:** folder structure, ESP32 source, serial protocol, Python host client, host simulation tests, mechanism/electrical/safety documentation.
 - **Not verified:** ESP32 compilation, platform import, real serial operation.
 - **Blocked:** Schematik-native project creation; no browser session/control access in this chat.

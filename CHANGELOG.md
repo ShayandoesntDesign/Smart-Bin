@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-18 — Phase B verification closeout
+Moved npm and Playwright caches to `E:`-based paths, corrected Playwright's Vite port configuration, added API-client error-branch tests, and verified local FastAPI health/status, validation and protected-endpoint responses. Vercel production compatibility remains open.
+
 ## 2026-12-18 — Public frontend completion phase
 Added public hash routes, responsive navigation, contact validation with honest unavailable delivery state, centralized `VITE_API_BASE_URL` API error handling, route/form tests and Vitest isolation from Playwright specs. No backend or deployment architecture was changed.
 
