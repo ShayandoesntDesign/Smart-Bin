@@ -4,6 +4,8 @@ import json
 import sqlite3
 from pathlib import Path
 import uuid
+import os
+import warnings
 
 
 ROLES = {"admin", "operations", "location_admin"}
@@ -16,6 +18,7 @@ class PlatformDatabase:
         self.migrate()
 
     def migrate(self):
+        self.db.execute("PRAGMA foreign_keys=ON")
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS platform_schema(version INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS locations(id TEXT PRIMARY KEY, name TEXT NOT NULL, address TEXT, contact TEXT, status TEXT NOT NULL DEFAULT 'active', created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
@@ -28,6 +31,21 @@ class PlatformDatabase:
         self.db.commit()
 
     def close(self): self.db.close()
+
+    def create_location(self, name, address="", contact=""):
+        now = datetime.now(timezone.utc).isoformat(); item_id = uuid.uuid4().hex
+        self.db.execute("INSERT INTO locations VALUES(?,?,?,?,?,?,?)", (item_id, name, address, contact, "active", now, now)); self.db.commit(); return item_id
+
+    def create_bin(self, location_id, device_identifier, hardware_profile=None, firmware_version=None):
+        item_id = uuid.uuid4().hex; now = datetime.now(timezone.utc).isoformat()
+        try:
+            self.db.execute("BEGIN")
+            self.db.execute("INSERT INTO bins VALUES(?,?,?,?,?,?,?,?,?)", (item_id, location_id, device_identifier, hardware_profile, firmware_version, "{}", "registered", None, now))
+            for index in range(1, 5): self.db.execute("INSERT INTO compartments VALUES(?,?,?,?,?,?,?)", (uuid.uuid4().hex, item_id, index, "{}", None, None, "active"))
+            self.db.commit()
+        except Exception:
+            self.db.rollback(); raise
+        return item_id
 
 
 class AuthService:
@@ -58,3 +76,11 @@ class AuthService:
         if claims["role"] == "admin": return True
         if claims.get("location_id") != location_id: raise PermissionError("location_forbidden")
         return True
+
+
+def jwt_secret_from_environment():
+    secret = os.getenv("KAILABD_JWT_SECRET")
+    if not secret:
+        warnings.warn("KAILABD_JWT_SECRET is unset; development-only JWT secret is being used", RuntimeWarning)
+        return "development-only-change-me"
+    return secret

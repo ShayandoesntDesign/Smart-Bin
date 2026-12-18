@@ -42,3 +42,26 @@ def test_api_enforces_location_isolation_server_side(tmp_path):
     assert client.get("/api/v1/platform/locations/loc-a/bins", headers={"Authorization": f"Bearer {token}"}).status_code == 200
     response = client.get("/api/v1/platform/locations/loc-b/bins", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 403 and response.json()["detail"] == "location_forbidden"
+
+
+def test_bin_creation_atomically_creates_exactly_four_compartments_and_operation_api(tmp_path):
+    db = PlatformDatabase(tmp_path / "platform.db"); setup(db); auth = AuthService(db, "test-only-secret")
+    auth.create_user("Ops", "ops", "fake-password", "operations", "loc-a")
+    client = TestClient(create_platform_app(db, auth)); token = auth.issue_token("ops", "fake-password"); headers={"Authorization": f"Bearer {token}"}
+    response = client.post("/api/v1/platform/locations/loc-a/bins", json={"device_identifier":"new-device"}, headers=headers)
+    assert response.status_code == 200
+    bin_id = response.json()["id"]
+    assert db.db.execute("SELECT COUNT(*) FROM compartments WHERE bin_id=?", (bin_id,)).fetchone()[0] == 4
+    operation = client.post("/api/v1/platform/locations/loc-a/operations", json={"bin_id":bin_id,"classification":"plastic","confidence":.9,"compartment_index":1,"status":"completed"}, headers=headers)
+    assert operation.status_code == 200
+    assert operation.json()["compartment_id"]
+
+
+def test_only_admin_can_create_users_and_dev_secret_warns(monkeypatch, tmp_path):
+    from kailabd.platform import jwt_secret_from_environment
+    monkeypatch.delenv("KAILABD_JWT_SECRET", raising=False)
+    with pytest.warns(RuntimeWarning): assert jwt_secret_from_environment()
+    db = PlatformDatabase(tmp_path / "platform.db"); setup(db); auth = AuthService(db, "test-only-secret")
+    auth.create_user("Ops", "ops", "fake-password", "operations", "loc-a")
+    client = TestClient(create_platform_app(db, auth)); token = auth.issue_token("ops", "fake-password")
+    assert client.post("/api/v1/platform/users", json={"name":"x","username":"x","password":"fake","role":"operations"}, headers={"Authorization":f"Bearer {token}"}).status_code == 403
