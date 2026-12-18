@@ -1,0 +1,24 @@
+# Project status — 2026-12-17
+- **Generated:** folder structure, ESP32 source, serial protocol, Python host client, host simulation tests, mechanism/electrical/safety documentation.
+- **Not verified:** ESP32 compilation, platform import, real serial operation.
+- **Blocked:** Schematik-native project creation; no browser session/control access in this chat.
+- **Not performed:** Schematik simulation, physical wiring, flashing, actuator motion, sensor calibration, E-stop bench validation.
+- **Unknown:** exact ESP32 board, motor/driver, PSU, sensor models, mechanism dimensions, payload, torque, cycle time and position geometry.
+- **Provisional concept:** single-axis indexed rotary diverter/chute. Not a final mechanical selection.
+- **Authoritative root:** `E:\Smart Bin`; prior `E:\KailaBD` references are obsolete.
+- **Platform branch:** `feature/platform-v1-foundation` created from verified `master`/`v1.0-simulation-mvp` commit `7d69e61`; `E:\KailaBD` was not touched.
+- **Platform foundation:** SQLite location/bin/compartment/operation/user schema, JWT/passlib auth service, four-compartment constraints, location authorization, and per-bin mapping fallback/override logic added on this branch.
+- **Batch 1 closeout:** atomic bin creation now creates exactly four compartments; protected platform CRUD/operation/user endpoints and environment-based JWT secret configuration are implemented.
+- **Frontend Stage 1:** React/Vite/TypeScript foundation created on `feature/design-system-foundation` with reusable tokens/components and a static placeholder-labeled public website. No backend behavior was changed.
+- **Frontend validation:** production build passes and Vitest reports 2 component tests passing. Playwright config/spec is present, but browser installation was blocked by local `ENOSPC` (no space left on device); no E2E result is claimed.
+- **Implemented this cycle:** initial `kailabd` V1 foundation with configuration, domain models, decision engine, development classifier interface, simulated controller, SQLite operation records and service workflow.
+- **Test blocker:** `pytest` is not installed in the available system Python; no test results are claimed until dependencies are installed.
+- **Still missing:** API, dashboard, camera adapter, production AI model, migrations, and verified physical hardware integration.
+- **Version control:** Git baseline `123270c`; active branch `feature/v1-hardware-ai`.
+- **Latest test result:** `15 passed in 0.13s` using Python 3.13 and pytest 9.2.0.
+- **Audit:** see `docs/AUDIT_PHASE_1B.md`.
+- **Latest implementation:** simulation camera adapter and FastAPI local API factory added; full suite now reports 17 passing tests.
+- **Continuation status:** schema migration/event records, simulated ESP32 protocol, protocol-backed controller adapter, application lifecycle, API faults endpoint and simulation dashboard are implemented. Full suite: 22 passing tests.
+- **Known limitation:** the dashboard is intentionally minimal and simulation-only; `dashboard.html` is also retained as a standalone reference, while the API serves an inline equivalent at `/`.
+- **Simulation closure:** all 14 requested end-to-end scenarios now have isolated passing tests; the full suite is 39 passing tests.
+- **API hardening:** status now exposes the dashboard contract, pagination is validated, camera failures have structured 422 responses, and API tests run through FastAPI's test client.
