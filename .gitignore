@@ -10,6 +10,8 @@ env/
 *.log
 data/*.db
 data/*.sqlite
+data/taco_metadata/
+data/self_collected/
 logs/
 
 # Large/local ML artifacts

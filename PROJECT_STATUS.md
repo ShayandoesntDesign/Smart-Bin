@@ -6,6 +6,8 @@
 - **Unknown:** exact ESP32 board, motor/driver, PSU, sensor models, mechanism dimensions, payload, torque, cycle time and position geometry.
 - **Provisional concept:** single-axis indexed rotary diverter/chute. Not a final mechanical selection.
 - **Authoritative root:** `E:\Smart Bin`; prior `E:\KailaBD` references are obsolete.
+- **Platform branch:** `feature/platform-v1-foundation` created from verified `master`/`v1.0-simulation-mvp` commit `7d69e61`; `E:\KailaBD` was not touched.
+- **Platform foundation:** SQLite location/bin/compartment/operation/user schema, JWT/passlib auth service, four-compartment constraints, location authorization, and per-bin mapping fallback/override logic added on this branch.
 - **Implemented this cycle:** initial `kailabd` V1 foundation with configuration, domain models, decision engine, development classifier interface, simulated controller, SQLite operation records and service workflow.
 - **Test blocker:** `pytest` is not installed in the available system Python; no test results are claimed until dependencies are installed.
 - **Still missing:** API, dashboard, camera adapter, production AI model, migrations, and verified physical hardware integration.

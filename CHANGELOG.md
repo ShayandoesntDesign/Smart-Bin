@@ -2,6 +2,9 @@
 ## 2026-12-17 — Initial package
 Generated modular ESP32 firmware scaffold, four-destination command protocol, host-side Python client, simulated controller tests, mechanism trade study, electrical interface notes and safety requirements. Schematik and physical validation remain unperformed.
 
+## 2026-12-18 — Platform foundation branch
+Created `feature/platform-v1-foundation` from the verified simulation MVP baseline. Added SQLite platform entities, nullable measured-weight operation fields, replaceable JWT/passlib authentication, role/location authorization tests, and configurable four-compartment mapping with safe global fallback.
+
 ## 2026-12-17 — Camera and API simulation layer
 Added an explicit simulation camera adapter, optional FastAPI application factory, health/status/history/safe-stop endpoints, and API/camera tests. No physical actuator endpoint was added.
 
